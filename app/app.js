@@ -27,7 +27,7 @@ function page() {
 <body>
   <main>
     <h1>CI/CD Demo App</h1>
-    <p class="lead">Built, tested and deployed automatically by a pipeline.</p>
+    <p class="lead">Version 2: this change was deployed automatically after a git push.</p>
     <div class="grid">
       <div class="card"><h3>Version</h3><p>${VERSION}</p></div>
       <div class="card"><h3>Deployed by</h3><p>${BUILT_BY}</p></div>
