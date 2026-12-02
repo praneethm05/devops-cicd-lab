@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    options {
+        skipDefaultCheckout()
+    }
+
     environment {
         IMAGE = "cicd-demo:${env.BUILD_NUMBER}"
         CONTAINER = "cicd-demo"
