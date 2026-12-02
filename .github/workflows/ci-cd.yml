@@ -90,3 +90,4 @@ jobs:
           kubectl port-forward service/cicd-demo 8080:80 &
           sleep 3
           curl -sf http://localhost:8080/health
+          echo
