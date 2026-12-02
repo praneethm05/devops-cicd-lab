@@ -14,11 +14,9 @@ A small Node.js app with two CI/CD pipelines that build, test and deploy it auto
 
 ```sh
 docker network create cicd
-docker build -t lab-jenkins jenkins
-docker run -d --name jenkins --network cicd -u root -p 8081:8080 \
-  -e JENKINS_ADMIN_PASSWORD=<password> \
-  -v jenkins_home:/var/jenkins_home -v /var/run/docker.sock:/var/run/docker.sock \
-  lab-jenkins
+docker volume create jenkins_home
+echo "JENKINS_ADMIN_PASSWORD=<password>" > scripts/jenkins.env
+docker compose -f jenkins/compose.yaml up -d --build
 ```
 
 Jenkins is on http://localhost:8081 and the deployed app on http://localhost:8090.

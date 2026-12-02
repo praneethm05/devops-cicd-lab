@@ -1,0 +1,23 @@
+services:
+  jenkins:
+    build: .
+    image: lab-jenkins
+    container_name: jenkins
+    user: root
+    ports:
+      - "8081:8080"
+    env_file: ../scripts/jenkins.env
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - cicd
+    restart: unless-stopped
+
+volumes:
+  jenkins_home:
+    external: true
+
+networks:
+  cicd:
+    external: true
